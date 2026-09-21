@@ -39,7 +39,10 @@ export default function Footer() {
                         </p>
                     </div>
 
-                    <nav className="flex flex-col items-center gap-3 lg:items-start">
+                    <nav
+                        aria-label="Navegação do rodapé"
+                        className="flex flex-col items-center gap-3 lg:items-start"
+                    >
                         <span className="text-xs font-semibold tracking-widest text-violet-300/80 uppercase">
                             Navegação
                         </span>

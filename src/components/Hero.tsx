@@ -11,17 +11,19 @@ export default function Hero() {
         >
             <Container className="max-w-11/12 lg:max-w-9/12 md:text-center lg:text-left px-6 flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
                 <div className="lg:w-1/2">
-                    <h2 className="text-4xl lg:text-5xl mb-1 lg:mb-3 animate-[fade-in-up_0.6s_ease-out_both]">
-                        Olá, eu sou
-                        <span className="font-extrabold"> Victor Ramos! </span>
-                    </h2>
-                    <h2 className="text-4xl lg:text-5xl mb-6 animate-[fade-in-up_0.6s_ease-out_0.1s_both]">
-                        <span className="lg:font-extrabold">
-                            {" "}
-                            Desenvolvedor{" "}
+                    <h1 className="text-4xl lg:text-5xl">
+                        <span className="block mb-1 lg:mb-3 animate-[fade-in-up_0.6s_ease-out_both]">
+                            Olá, eu sou
+                            <span className="font-extrabold"> Victor Ramos! </span>
                         </span>
-                        Fullstack.
-                    </h2>
+                        <span className="block mb-6 animate-[fade-in-up_0.6s_ease-out_0.1s_both]">
+                            <span className="lg:font-extrabold">
+                                {" "}
+                                Desenvolvedor{" "}
+                            </span>
+                            Fullstack.
+                        </span>
+                    </h1>
                     <p className="animate-[fade-in-up_0.6s_ease-out_0.2s_both]">
                         Estudante da área de Computação desde 2019. Sempre
                         apaixonado por programação e afins, busco agora
@@ -54,9 +56,12 @@ export default function Hero() {
                 <div className="w-1/2">
                     <Image
                         src="/images/devPicture.svg"
-                        alt="Ilustração de dev"
-                        width={0}
-                        height={0}
+                        alt=""
+                        aria-hidden="true"
+                        width={600}
+                        height={500}
+                        preload
+                        fetchPriority="high"
                         className="hidden lg:flex lg:w-150 lg:h-125 animate-[float_4s_ease-in-out_infinite]"
                     />
                 </div>

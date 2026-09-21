@@ -8,10 +8,10 @@ import EnvelopeIcon from "@/components/icons/EnvelopeIcon";
 import PhoneIcon from "@/components/icons/PhoneIcon";
 import ClipboardIcon from "@/components/icons/ClipboardIcon";
 import CheckIcon from "@/components/icons/CheckIcon";
+import { siteConfig } from "@/data/site";
 
-const EMAIL = "victorrms03@gmail.com";
-const PHONE_DISPLAY = "+55 (19) 99587-3557";
-const PHONE_TEL = "+5519995873557";
+const { email: EMAIL, phoneDisplay: PHONE_DISPLAY, phoneTel: PHONE_TEL } =
+    siteConfig;
 
 interface ContactLineProps {
     icon: ReactElement<{ className?: string }>;
@@ -143,7 +143,8 @@ export default function GetInTouch() {
                 <div className="hidden lg:flex w-1/2">
                     <Image
                         src="/images/helloPicture.svg"
-                        alt="Ilustração de dev"
+                        alt=""
+                        aria-hidden="true"
                         width={900}
                         height={900}
                         className="animate-[float_4s_ease-in-out_infinite]"

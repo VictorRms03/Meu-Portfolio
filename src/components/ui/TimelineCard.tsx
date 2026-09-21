@@ -13,7 +13,7 @@ export default function TimelineCard({
     date,
     description,
 }: TimelineCardProps) {
-    const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLElement>(null);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -35,7 +35,7 @@ export default function TimelineCard({
     }, []);
 
     return (
-        <div
+        <article
             ref={ref}
             className={`rounded-xl border-l-4 border-violet-400/80 bg-white/[0.04] p-7 ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.08] hover:shadow-lg hover:shadow-violet-400/10 hover:ring-violet-400/30 ${
                 visible
@@ -44,7 +44,7 @@ export default function TimelineCard({
             }`}
         >
             <div className="flex flex-col justify-between gap-3 text-center sm:flex-row sm:items-start sm:text-left">
-                <h3 className="text-xl font-medium">{title}</h3>
+                <h4 className="text-xl font-medium">{title}</h4>
                 <span className="mx-auto shrink-0 rounded-full border border-violet-400/40 bg-violet-400/10 px-4 py-1 text-sm whitespace-nowrap text-violet-300 sm:mx-0">
                     {date}
                 </span>
@@ -59,6 +59,6 @@ export default function TimelineCard({
                     </p>
                 </div>
             )}
-        </div>
+        </article>
     );
 }

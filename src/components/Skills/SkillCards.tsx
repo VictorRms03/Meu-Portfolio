@@ -19,7 +19,6 @@ function SkillCard({
     delay,
     animate,
 }: SkillCardProps) {
-    const altSkill: string = "icone " + name.toLowerCase();
     const [active, setActive] = useState(false);
 
     const handleClick = () => {
@@ -47,9 +46,10 @@ function SkillCard({
             <div className="relative w-14 h-14 lg:w-15 lg:h-15">
                 <Image
                     src={iconPath}
-                    alt={altSkill}
-                    width={0}
-                    height={0}
+                    alt=""
+                    aria-hidden="true"
+                    width={60}
+                    height={60}
                     className={`w-14 h-14 lg:w-15 lg:h-15 transition-opacity duration-300 ${
                         hoverIconPath
                             ? `group-hover:opacity-0 ${active ? "opacity-0" : ""}`
@@ -61,8 +61,8 @@ function SkillCard({
                         src={hoverIconPath}
                         alt=""
                         aria-hidden="true"
-                        width={0}
-                        height={0}
+                        width={60}
+                        height={60}
                         className={`absolute inset-0 w-14 h-14 lg:w-15 lg:h-15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
                             active ? "opacity-100" : ""
                         }`}

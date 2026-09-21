@@ -24,7 +24,6 @@ export default function SocialButton({
     imageWidth = 35,
     imageHeight = 35,
 }: SocialButtonProps) {
-    const altSocial: string = "icone " + name.toLowerCase();
     const [active, setActive] = useState(false);
 
     const handleClick = () => {
@@ -38,6 +37,7 @@ export default function SocialButton({
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={name}
                 onClick={handleClick}
                 className={`group relative flex items-center justify-center overflow-hidden rounded-full border-2 border-black transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:bg-black hover:shadow-lg hover:shadow-violet-500/20 ${
                     active
@@ -47,7 +47,8 @@ export default function SocialButton({
             >
                 <Image
                     src={iconPath}
-                    alt={altSocial}
+                    alt=""
+                    aria-hidden="true"
                     width={imageWidth}
                     height={imageHeight}
                     className={`transition-opacity duration-300 group-hover:opacity-0 ${
@@ -73,6 +74,7 @@ export default function SocialButton({
             href={link}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={name}
             onClick={handleClick}
             className={`group relative flex items-center justify-center overflow-hidden rounded-full border-2 border-black transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:bg-black hover:shadow-lg hover:shadow-violet-500/20 ${
                 active
@@ -82,7 +84,8 @@ export default function SocialButton({
         >
             <Image
                 src={iconPath}
-                alt={altSocial}
+                alt=""
+                aria-hidden="true"
                 width={imageWidth}
                 height={imageHeight}
                 className={`transition-all duration-300 group-hover:invert ${

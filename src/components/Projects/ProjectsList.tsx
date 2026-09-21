@@ -19,7 +19,7 @@ function ProjectCard({
     link,
     techStack,
 }: ProjectCardProps) {
-    const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLElement>(null);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -41,7 +41,7 @@ function ProjectCard({
     }, []);
 
     return (
-        <div
+        <article
             ref={ref}
             className={`flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/30 hover:shadow-lg hover:shadow-violet-400/10 ${
                 visible
@@ -61,9 +61,9 @@ function ProjectCard({
                 </div>
             </div>
             <div className="flex flex-1 flex-col p-6">
-                <h2 className="text-xl font-extrabold xl:text-2xl">
+                <h3 className="text-xl font-extrabold xl:text-2xl">
                     {title}
-                </h2>
+                </h3>
 
                 <div className="mt-3 flex flex-wrap gap-2">
                     {techStack.map((tech) => (
@@ -84,6 +84,7 @@ function ProjectCard({
                     href={link}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Ver projeto ${title}`}
                     className="group relative mt-6 inline-flex w-fit items-center gap-2 overflow-hidden rounded-full border-2 border-white px-5 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-white/10"
                 >
                     <span className="absolute inset-0 z-0 origin-left scale-x-0 bg-white transition-transform duration-300 ease-out group-hover:scale-x-100" />
@@ -100,7 +101,7 @@ function ProjectCard({
                     />
                 </a>
             </div>
-        </div>
+        </article>
     );
 }
 

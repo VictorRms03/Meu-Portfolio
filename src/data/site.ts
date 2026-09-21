@@ -1,0 +1,31 @@
+export const siteConfig = {
+    name: "Victor Ramos",
+    jobTitle: "Desenvolvedor Full-Stack",
+    title: "Victor Ramos | Desenvolvedor Full-Stack",
+    description:
+        "Portfólio de Victor Ramos, desenvolvedor Full-Stack com Next.js, React, Laravel e Kotlin. Bacharel em Ciência da Computação pelo IFSP. Veja projetos e entre em contato.",
+    url: "https://vrdev.com.br",
+    image: "/images/victorRamos1.jpg",
+    email: "victorrms03@gmail.com",
+    phoneDisplay: "+55 (19) 99587-3557",
+    phoneTel: "+5519995873557",
+    location: {
+        city: "Vargem Grande do Sul",
+        region: "SP",
+        country: "BR",
+    },
+    keywords: [
+        "Victor Ramos",
+        "desenvolvedor full-stack",
+        "desenvolvedor fullstack",
+        "desenvolvedor web",
+        "programador",
+        "Next.js",
+        "React",
+        "Laravel",
+        "Kotlin",
+        "TypeScript",
+        "portfólio",
+        "Vargem Grande do Sul",
+    ],
+} as const;

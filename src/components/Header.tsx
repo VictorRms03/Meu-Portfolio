@@ -34,7 +34,8 @@ function CurriculumButton({ onClick, className = "" }: CurriculumButtonProps) {
                 </span>
                 <Image
                     src="/icons/download.svg"
-                    alt="icone download"
+                    alt=""
+                    aria-hidden="true"
                     width={15}
                     height={15}
                     className="transition-all duration-300 group-hover:invert"
@@ -115,6 +116,8 @@ export default function Header() {
                             alt="Foto Victor Ramos"
                             width={40}
                             height={40}
+                            preload
+                            fetchPriority="high"
                             className="rounded-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
                         />
                         Victor Ramos
@@ -147,7 +150,10 @@ export default function Header() {
                 </button>
 
                 {/* Botões (desktop) */}
-                <nav className="hidden lg:flex gap-6 font-medium">
+                <nav
+                    aria-label="Navegação principal"
+                    className="hidden lg:flex gap-6 font-medium"
+                >
                     {navLinks.map((navLink) => (
                         <NavButton
                             key={navLink.href}
