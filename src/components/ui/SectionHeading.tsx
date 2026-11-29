@@ -8,7 +8,8 @@ interface SectionHeadingProps {
 export default function SectionHeading({
     prefix,
     highlight,
-    className = "text-5xl",
+    // 36px no celular: 48px quebrava "Meus Projetos" e "Entre em Contato!" em 2 linhas.
+    className = "text-4xl md:text-5xl",
     highlightClassName = "font-extrabold",
 }: SectionHeadingProps) {
     return (

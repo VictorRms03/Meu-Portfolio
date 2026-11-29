@@ -35,7 +35,7 @@ export default function About() {
     }, []);
 
     return (
-        <section id="sobre" className="py-28 md:py-36 scroll-mt-20">
+        <section id="sobre" className="py-20 md:py-36 scroll-mt-20">
             <Container className="max-w-11/12 md:max-w-9/12 px-6">
                 <div
                     ref={ref}
@@ -66,35 +66,42 @@ export default function About() {
                         />
                     </div>
 
-                    <div className="xl:w-1/2">
+                    {/* Tudo alinhado à esquerda, em todas as telas. */}
+                    <div className="w-full text-left xl:w-1/2">
                         <SectionHeading prefix="Sobre" highlight="Mim!" />
 
-                        <div className="mt-6 flex flex-wrap justify-center gap-2 xl:justify-start xl:mt-8">
+                        <div className="mt-5 flex flex-wrap justify-start gap-2 xl:mt-8">
                             {quickFacts.map((fact) => (
                                 <span
                                     key={fact}
-                                    className="rounded-full border border-black/20 px-4 py-1 text-sm text-black/70"
+                                    className="rounded-full border border-black/20 px-3 py-1 text-xs text-black/70 sm:px-4 sm:text-sm"
                                 >
                                     {fact}
                                 </span>
                             ))}
                         </div>
 
-                        <p className="mt-6">
-                            Olá! Meu nome é Victor Ramos, tenho 22 anos e
-                            programo desde os 14 quando entrei para o curso de
-                            Técnico em Informática para Internet, desde então
-                            venho me apaixonando cada vez mais pela área da
-                            tecnologia. Atualmente sou formado também como
-                            Bacharel em Ciência da Computação, o que me deu uma
-                            base sólida para ingressar no mercado de trabalho
-                            já trabalhando com sistemas completos, participando
-                            de todas as fases do desenvolvimento, desde o
-                            levantamento de requisitos e documentação até o
-                            desenvolvimento completo e funcional de sistemas.
-                            Gosto de explorar novos desafios e de ambientes
-                            colaborativos!
-                        </p>
+                        {/* Dividido em 2 parágrafos (mesmo texto) para ler melhor no celular. */}
+                        <div className="mt-6 space-y-4 text-[15px] leading-relaxed sm:text-base">
+                            <p>
+                                Olá! Meu nome é Victor Ramos, tenho 22 anos e
+                                programo desde os 14 quando entrei para o curso de
+                                Técnico em Informática para Internet, desde então
+                                venho me apaixonando cada vez mais pela área da
+                                tecnologia.
+                            </p>
+                            <p>
+                                Atualmente sou formado também como Bacharel em
+                                Ciência da Computação, o que me deu uma base sólida
+                                para ingressar no mercado de trabalho já
+                                trabalhando com sistemas completos, participando de
+                                todas as fases do desenvolvimento, desde o
+                                levantamento de requisitos e documentação até o
+                                desenvolvimento completo e funcional de sistemas.
+                                Gosto de explorar novos desafios e de ambientes
+                                colaborativos!
+                            </p>
+                        </div>
 
                         <Link
                             href="#contato"

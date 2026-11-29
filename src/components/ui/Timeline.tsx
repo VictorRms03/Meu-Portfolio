@@ -80,7 +80,9 @@ export default function Timeline({ entries, icon }: TimelineProps) {
 
     return (
         <div ref={listRef} className="relative" onPointerLeave={clear}>
-            <div className="absolute top-1 bottom-1 left-4 w-px bg-gradient-to-b from-violet-400/60 via-white/15 to-white/15" />
+            {/* Trilho (linha e pontos) só de sm para cima: no celular ele empurrava os
+                cards para a direita. Ali a borda roxa do card marca a linha do tempo. */}
+            <div className="absolute top-1 bottom-1 left-4 hidden w-px bg-gradient-to-b from-violet-400/60 via-white/15 to-white/15 sm:block" />
 
             {/* Realce que desliza entre os cards (fica atrás deles). */}
             <div
@@ -101,20 +103,20 @@ export default function Timeline({ entries, icon }: TimelineProps) {
                 }
             />
 
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-5 sm:gap-8">
                 {entries.map((entry, index) => (
                     <div
                         key={entry.title}
                         // `backwards` (e não `both`): a animação não prende o transform no fim.
                         style={visible ? { animationDelay: `${index * STAGGER_MS}ms` } : undefined}
-                        className={`relative flex items-start gap-4 sm:gap-6 ${
+                        className={`relative flex items-start sm:gap-6 ${
                             visible
                                 ? "animate-[spring-in_0.7s_ease-out_backwards] motion-reduce:animate-none"
                                 : "opacity-0"
                         }`}
                     >
                         <div
-                            className={`relative z-10 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-violet-400 transition-colors duration-300 ${
+                            className={`relative z-10 mt-1 hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-violet-400 transition-colors duration-300 sm:flex ${
                                 active === index
                                     ? "bg-violet-400 text-black"
                                     : "bg-black text-violet-300"
