@@ -40,6 +40,25 @@ body {
   }
 }
 
+/* Entrada com leve quique (linha do tempo de Experiências). */
+@keyframes spring-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01);
+  }
+  80% {
+    transform: translateY(2px) scale(0.998);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes float {
   0%,
   100% {
