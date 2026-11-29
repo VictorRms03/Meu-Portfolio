@@ -38,7 +38,7 @@ function ContactLine({
     };
 
     return (
-        <div className="flex min-w-0 items-center justify-center gap-3 lg:justify-start">
+        <div className="flex min-w-0 items-center justify-center gap-3">
             <button
                 type="button"
                 onClick={handleCopy}
@@ -150,7 +150,7 @@ export default function GetInTouch() {
                         className="animate-[float_4s_ease-in-out_infinite]"
                     />
                 </div>
-                <div className="lg:w-1/2 min-w-0 max-w-11/12 px-6 lg:px-0 lg:max-w-12/12 text-center lg:text-left">
+                <div className="lg:w-1/2 min-w-0 max-w-11/12 px-6 lg:px-0 lg:max-w-12/12 text-center">
                     <SectionHeading
                         prefix="Entre em"
                         highlight="Contato!"
