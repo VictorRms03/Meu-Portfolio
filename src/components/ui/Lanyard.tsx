@@ -916,7 +916,14 @@ interface Box {
 
 // Teto de pixels do canvas (em pixels físicos) para o custo por frame não
 // explodir quando ele cobre uma área grande.
-const PIXEL_BUDGET = 3_500_000;
+const PIXEL_BUDGET = 2_000_000;
+const MAX_PIXEL_RATIO = 1.5;
+
+// A brisa mantém o crachá balançando, mas isso redesenha o canvas a cada frame
+// para sempre. Depois de alguns segundos sem interação ela some aos poucos, o
+// crachá para e o loop de animação dorme até alguém interagir de novo.
+const IDLE_AFTER = 6;
+const IDLE_FADE = 2;
 
 /** Posição de `element` na página pelo layout (ignora `transform`). */
 const pageOffset = (element: HTMLElement) => {
@@ -1405,8 +1412,19 @@ const Lanyard = ({
                 twistDamping: 3,
                 grip: 40,
                 gripDamping: 6,
-                breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1),
+                breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1) * awake(),
             };
+        };
+
+        // 1 enquanto houve interação recente; cai para 0 depois de IDLE_AFTER segundos.
+        let lastActive = performance.now();
+        const awake = () => {
+            const idle = (performance.now() - lastActive) / 1000;
+            return 1 - clamp((idle - IDLE_AFTER) / IDLE_FADE, 0, 1);
+        };
+        const markActive = () => {
+            lastActive = performance.now();
+            start();
         };
 
         const tick = (now: number) => {
@@ -1517,7 +1535,7 @@ const Lanyard = ({
             }
             setCursor("grabbing");
             event.preventDefault();
-            start();
+            markActive();
         };
 
         const onPointerMove = (event: PointerEvent) => {
@@ -1527,16 +1545,19 @@ const Lanyard = ({
                 toPointer(event);
                 if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
                 raycaster.ray.at(sim.grab.reach, sim.grab.target);
-                start();
+                markActive();
                 return;
             }
             if (event.pointerType === "touch") return;
+            const wasHovering = hovering;
             if (insideCanvas(event)) {
                 toPointer(event);
                 hovering = !!pickCard();
             } else {
                 hovering = false;
             }
+            // Passar o mouse sobre o cartão acorda a brisa.
+            if (hovering && !wasHovering) markActive();
             setCapturing(hovering);
             setCursor(hovering ? "grab" : "");
         };
@@ -1584,7 +1605,9 @@ const Lanyard = ({
             view.height = Math.max(1, container.clientHeight);
             view.slot = measureSlot(slotElement, container);
             const budget = Math.sqrt(PIXEL_BUDGET / (view.width * view.height));
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2, budget));
+            renderer.setPixelRatio(
+                Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO, budget)
+            );
             renderer.setSize(view.width, view.height, false);
             apply();
             render();
@@ -1600,7 +1623,8 @@ const Lanyard = ({
         slotElement?.parentElement?.addEventListener("transitionend", onTransitionEnd);
         const intersectionObserver = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
-            if (visible) start();
+            // Ao voltar para a seção, o crachá balança mais um pouco antes de dormir.
+            if (visible) markActive();
         });
         intersectionObserver.observe(container);
         const onVisibility = () => {
