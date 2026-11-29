@@ -95,24 +95,19 @@ export default function About() {
                         </div>
 
                         <p className="mt-6">
-                            Olá! Tenho 22 anos e programo desde os 14 quando
-                            entrei para o curso técnico em informática, desde
-                            então venho estudo e me apaixonando cada vez mais
-                            pela área da tecnologia. Sou formado como Bacharel
-                            em Ciência da Computação e também sou formado em
-                            Técnico em Informática para Internet, o que me deu
-                            uma base sólida quanto ao desenvolvimento tanto
-                            Back-end quanto Front-end. Gosto de explorar novas
-                            linguagens e ferramentas e tenho facilidade em
-                            aprender coisas novas e estou sempre em busca de
-                            novos desafios.
-                        </p>
-                        <p className="mt-6">
-                            Além da programação, sou uma pessoa comunicativa
-                            que gosta de conversas sobre basicamente qualquer
-                            assunto! Entre meus principais hobbies estão ouvir
-                            música e jogos, o que ajuda a recarregar as
-                            energias e manter a criatividade em dia.
+                            Olá! Meu nome é Victor Ramos, tenho 22 anos e
+                            programo desde os 14 quando entrei para o curso de
+                            Técnico em Informática para Internet, desde então
+                            venho me apaixonando cada vez mais pela área da
+                            tecnologia. Atualmente sou formado também como
+                            Bacharel em Ciência da Computação, o que me deu uma
+                            base sólida para ingressar no mercado de trabalho
+                            já trabalhando com sistemas completos, participando
+                            de todas as fases do desenvolvimento, desde o
+                            levantamento de requisitos e documentação até o
+                            desenvolvimento completo e funcional de sistemas.
+                            Gosto de explorar novos desafios e de ambientes
+                            colaborativos!
                         </p>
 
                         <Link
