@@ -29,6 +29,14 @@ body {
   }
 }
 
+/* Header do mobile (transparente e sem toques): só as bolhas e o painel do
+   Pill Nav voltam a receber toques. */
+.header-pill .pill-nav__logo,
+.header-pill .pill-nav__toggle,
+.header-pill .pill-nav__panel {
+  pointer-events: auto;
+}
+
 @keyframes fade-in-up {
   from {
     opacity: 0;

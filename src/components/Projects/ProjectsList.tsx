@@ -219,6 +219,10 @@ const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Grade em 2 colunas (md até xl): recolhida, mostra só 2 dos 3 cards em destaque.
+const isTwoColumns = () =>
+    window.matchMedia("(min-width: 48rem) and (max-width: 79.98rem)").matches;
+
 // Desliga a ancoragem de rolagem do navegador enquanto a grade muda de altura.
 // Sem isso, ao expandir o navegador "segura" o botão no lugar e rola a página até
 // o fim da lista; ao recolher, ele briga com a rolagem até o título.
@@ -233,8 +237,9 @@ const setScrollAnchoring = (enabled: boolean) => {
 export default function ProjectsList() {
     const [expanded, setExpanded] = useState(false);
     const [animating, setAnimating] = useState(false);
-    // Liga a entrada em cascata só quando a grade é expandida pelo botão.
-    const [cascade, setCascade] = useState(false);
+    // Liga a entrada em cascata só quando a grade é expandida pelo botão. Guarda o
+    // índice do primeiro card que entra: com 2 colunas o 3º card também estava escondido.
+    const [cascadeFrom, setCascadeFrom] = useState<number | null>(null);
     const gridId = useId();
     const wrapRef = useRef<HTMLDivElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
@@ -272,7 +277,7 @@ export default function ProjectsList() {
         setScrollAnchoring(false);
         expandFromRef.current = wrap.offsetHeight;
         setAnimating(true);
-        setCascade(true);
+        setCascadeFrom(isTwoColumns() ? FEATURED_COUNT - 1 : FEATURED_COUNT);
         setExpanded(true);
     };
 
@@ -282,17 +287,14 @@ export default function ProjectsList() {
         const section = document.getElementById("projetos");
 
         if (!wrap || !grid || prefersReducedMotion()) {
-            setCascade(false);
+            setCascadeFrom(null);
             setExpanded(false);
             section?.scrollIntoView({ behavior: "auto" });
             return;
         }
 
         // Quantos cards ficam: a 1ª linha (2 com 2 colunas, 3 no resto).
-        const twoColumns = window.matchMedia(
-            "(min-width: 48rem) and (max-width: 79.98rem)"
-        ).matches;
-        const keep = twoColumns ? FEATURED_COUNT - 1 : FEATURED_COUNT;
+        const keep = isTwoColumns() ? FEATURED_COUNT - 1 : FEATURED_COUNT;
         const cards = Array.from(grid.children) as HTMLElement[];
         const lastKept = cards[keep - 1];
         const from = wrap.offsetHeight;
@@ -322,7 +324,7 @@ export default function ProjectsList() {
         shrink.onfinish = () => {
             // Esconde os extras antes de soltar a altura presa pela animação.
             flushSync(() => {
-                setCascade(false);
+                setCascadeFrom(null);
                 setExpanded(false);
             });
             shrink.cancel();
@@ -351,8 +353,8 @@ export default function ProjectsList() {
                             hidden={!expanded && index >= FEATURED_COUNT}
                             hiddenOnTwoColumns={!expanded && index === FEATURED_COUNT - 1}
                             cascadeDelay={
-                                cascade && index >= FEATURED_COUNT
-                                    ? (index - FEATURED_COUNT) * CASCADE_STEP_MS
+                                cascadeFrom !== null && index >= cascadeFrom
+                                    ? (index - cascadeFrom) * CASCADE_STEP_MS
                                     : undefined
                             }
                         />

@@ -31,7 +31,13 @@ function ContactLine({
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async () => {
-        await navigator.clipboard.writeText(copyValue);
+        // Sem HTTPS (ex.: pelo IP da rede local) `navigator.clipboard` não existe, e
+        // a escrita também pode ser negada: aí o link continua lá para copiar à mão.
+        try {
+            await navigator.clipboard.writeText(copyValue);
+        } catch {
+            return;
+        }
         setCopied(true);
         onCopied?.();
         setTimeout(() => setCopied(false), 2000);

@@ -117,13 +117,15 @@ export default function Header() {
     return (
         // No mobile o header é transparente: as bolhas de vidro do Pill Nav flutuam
         // sobre a página. Do lg para cima ele volta a ser a barra branca de sempre.
+        // Abaixo de lg o header não recebe toques (só as bolhas, via `.header-pill`
+        // no globals.css), para não bloquear o que aparece por trás da faixa.
         <header
-            className={`sticky top-0 z-50 w-full px-4 py-3 transition-shadow duration-300 lg:bg-white/90 lg:px-6 lg:py-4 lg:backdrop-blur-md ${
+            className={`sticky top-0 z-50 w-full px-4 py-3 transition-shadow duration-300 max-lg:pointer-events-none lg:bg-white/90 lg:px-6 lg:py-4 lg:backdrop-blur-md ${
                 scrolled ? "lg:shadow-lg" : "shadow-none"
             }`}
         >
             {/* Menu do mobile (Pill Nav) */}
-            <div className="lg:hidden">
+            <div className="header-pill lg:hidden">
                 <PillNav
                     logo={logoMark}
                     logoAlt="Victor Ramos: voltar ao início"
