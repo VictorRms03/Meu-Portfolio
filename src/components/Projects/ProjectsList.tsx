@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ComponentType } from "react";
+import {
+    useEffect,
+    useId,
+    useLayoutEffect,
+    useRef,
+    useState,
+    type ComponentType,
+} from "react";
+import { flushSync } from "react-dom";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import AcademicCapIcon from "@/components/icons/AcademicCapIcon";
 import CarIcon from "@/components/icons/CarIcon";
@@ -52,7 +60,13 @@ function ProjectCard({
     repoUrl,
     hidden = false,
     hiddenOnTwoColumns = false,
-}: Project & { hidden?: boolean; hiddenOnTwoColumns?: boolean }) {
+    cascadeDelay,
+}: Project & {
+    hidden?: boolean;
+    hiddenOnTwoColumns?: boolean;
+    /** Atraso (ms) da entrada em cascata ao expandir a grade. */
+    cascadeDelay?: number;
+}) {
     const ref = useRef<HTMLElement>(null);
     const [visible, setVisible] = useState(false);
     const Icon = ICONS[icon];
@@ -92,7 +106,12 @@ function ProjectCard({
         <article
             ref={ref}
             hidden={hidden}
-            className={`${hiddenOnTwoColumns ? "md:max-xl:hidden " : ""}h-full rounded-[28px] transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-400/10 ${
+            // `backwards` (e não `both`): a animação não prende o transform no fim,
+            // então o hover continua levantando o card.
+            style={cascadeDelay === undefined ? undefined : { animationDelay: `${cascadeDelay}ms` }}
+            className={`${hiddenOnTwoColumns ? "md:max-xl:hidden " : ""}${
+                cascadeDelay === undefined ? "" : "animate-[fade-in-up_0.5s_ease-out_backwards] "
+            }h-full rounded-[28px] transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-400/10 ${
                 visible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-6 opacity-0"
@@ -191,43 +210,162 @@ function ProjectCard({
     );
 }
 
+const EXPAND_MS = 650;
+const COLLAPSE_MS = 550;
+const FADE_OUT_MS = 250;
+const CASCADE_STEP_MS = 70;
+const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Desliga a ancoragem de rolagem do navegador enquanto a grade muda de altura.
+// Sem isso, ao expandir o navegador "segura" o botão no lugar e rola a página até
+// o fim da lista; ao recolher, ele briga com a rolagem até o título.
+// Vai no <html> e no <body>: só no <html>, o Chrome ainda ancorava no botão em
+// algumas larguras (ex.: 1024px).
+const setScrollAnchoring = (enabled: boolean) => {
+    const value = enabled ? "" : "none";
+    document.documentElement.style.overflowAnchor = value;
+    document.body.style.overflowAnchor = value;
+};
+
 export default function ProjectsList() {
     const [expanded, setExpanded] = useState(false);
+    const [animating, setAnimating] = useState(false);
+    // Liga a entrada em cascata só quando a grade é expandida pelo botão.
+    const [cascade, setCascade] = useState(false);
     const gridId = useId();
+    const wrapRef = useRef<HTMLDivElement>(null);
+    const gridRef = useRef<HTMLDivElement>(null);
+    const expandFromRef = useRef<number | null>(null);
     const hasMore = projects.length > FEATURED_COUNT;
 
-    const toggle = () => {
-        if (expanded) {
-            // Ao recolher, volta para o topo da seção para não ficar perdido lá embaixo.
-            document.getElementById("projetos")?.scrollIntoView({ behavior: "smooth" });
+    // Expandir: depois que os cards extras entram no DOM, anima a altura da antiga
+    // para a nova.
+    useLayoutEffect(() => {
+        const wrap = wrapRef.current;
+        const from = expandFromRef.current;
+        if (!wrap || from === null) return;
+        expandFromRef.current = null;
+        const to = wrap.offsetHeight;
+        wrap.style.overflow = "hidden";
+        const animation = wrap.animate(
+            [{ height: `${from}px` }, { height: `${to}px` }],
+            { duration: EXPAND_MS, easing: EASING }
+        );
+        const done = () => {
+            wrap.style.overflow = "";
+            setScrollAnchoring(true);
+            setAnimating(false);
+        };
+        animation.onfinish = done;
+        animation.oncancel = done;
+    }, [expanded]);
+
+    const expand = () => {
+        const wrap = wrapRef.current;
+        if (!wrap || prefersReducedMotion()) {
+            setExpanded(true);
+            return;
         }
-        setExpanded(!expanded);
+        setScrollAnchoring(false);
+        expandFromRef.current = wrap.offsetHeight;
+        setAnimating(true);
+        setCascade(true);
+        setExpanded(true);
+    };
+
+    const collapse = () => {
+        const wrap = wrapRef.current;
+        const grid = gridRef.current;
+        const section = document.getElementById("projetos");
+
+        if (!wrap || !grid || prefersReducedMotion()) {
+            setCascade(false);
+            setExpanded(false);
+            section?.scrollIntoView({ behavior: "auto" });
+            return;
+        }
+
+        // Quantos cards ficam: a 1ª linha (2 com 2 colunas, 3 no resto).
+        const twoColumns = window.matchMedia(
+            "(min-width: 48rem) and (max-width: 79.98rem)"
+        ).matches;
+        const keep = twoColumns ? FEATURED_COUNT - 1 : FEATURED_COUNT;
+        const cards = Array.from(grid.children) as HTMLElement[];
+        const lastKept = cards[keep - 1];
+        const from = wrap.offsetHeight;
+        const to =
+            lastKept.getBoundingClientRect().bottom - wrap.getBoundingClientRect().top;
+
+        setScrollAnchoring(false);
+        setAnimating(true);
+        wrap.style.overflow = "hidden";
+
+        const fades = cards
+            .slice(keep)
+            .map((card) =>
+                card.animate([{ opacity: 1 }, { opacity: 0 }], {
+                    duration: FADE_OUT_MS,
+                    easing: "ease-out",
+                    fill: "forwards",
+                })
+            );
+        const shrink = wrap.animate(
+            [{ height: `${from}px` }, { height: `${to}px` }],
+            { duration: COLLAPSE_MS, easing: EASING, fill: "forwards" }
+        );
+        // A página sobe até o título enquanto a grade fecha (acima do que encolhe).
+        section?.scrollIntoView({ behavior: "smooth" });
+
+        shrink.onfinish = () => {
+            // Esconde os extras antes de soltar a altura presa pela animação.
+            flushSync(() => {
+                setCascade(false);
+                setExpanded(false);
+            });
+            shrink.cancel();
+            fades.forEach((fade) => fade.cancel());
+            wrap.style.overflow = "";
+            setScrollAnchoring(true);
+            setAnimating(false);
+        };
     };
 
     return (
         <>
-            <div
-                id={gridId}
-                className="mx-auto mt-16 grid w-full max-w-11/12 grid-cols-1 justify-center gap-8 px-6 md:max-w-9/12 md:grid-cols-[repeat(2,minmax(0,380px))] xl:max-w-11/12 xl:grid-cols-[repeat(3,minmax(0,380px))] xl:gap-10 xl:px-0"
-            >
-                {projects.map((project, index) => (
-                    // Os cards extras ficam no HTML (SEO), só escondidos até expandir.
-                    // Recolhido, só a 1ª linha aparece: 3 cards com 3 colunas (xl),
-                    // 2 com 2 colunas (md até xl). No mobile os 3 aparecem empilhados.
-                    <ProjectCard
-                        key={project.title}
-                        {...project}
-                        hidden={!expanded && index >= FEATURED_COUNT}
-                        hiddenOnTwoColumns={!expanded && index === FEATURED_COUNT - 1}
-                    />
-                ))}
+            <div ref={wrapRef} className="mt-16">
+                <div
+                    ref={gridRef}
+                    id={gridId}
+                    className="mx-auto grid w-full max-w-11/12 grid-cols-1 justify-center gap-8 px-6 md:max-w-9/12 md:grid-cols-[repeat(2,minmax(0,380px))] xl:max-w-11/12 xl:grid-cols-[repeat(3,minmax(0,380px))] xl:gap-10 xl:px-0"
+                >
+                    {projects.map((project, index) => (
+                        // Os cards extras ficam no HTML (SEO), só escondidos até expandir.
+                        // Recolhido, só a 1ª linha aparece: 3 cards com 3 colunas (xl),
+                        // 2 com 2 colunas (md até xl). No mobile os 3 aparecem empilhados.
+                        <ProjectCard
+                            key={project.title}
+                            {...project}
+                            hidden={!expanded && index >= FEATURED_COUNT}
+                            hiddenOnTwoColumns={!expanded && index === FEATURED_COUNT - 1}
+                            cascadeDelay={
+                                cascade && index >= FEATURED_COUNT
+                                    ? (index - FEATURED_COUNT) * CASCADE_STEP_MS
+                                    : undefined
+                            }
+                        />
+                    ))}
+                </div>
             </div>
 
             {hasMore && (
                 <div className="mt-12 flex justify-center px-6">
                     <button
                         type="button"
-                        onClick={toggle}
+                        onClick={expanded ? collapse : expand}
+                        disabled={animating}
                         aria-expanded={expanded}
                         aria-controls={gridId}
                         className={`flex h-12 items-center justify-center rounded-full bg-white/[0.08] px-7 text-[15px] font-medium transition-colors duration-300 hover:bg-white/[0.14] ${BUTTON_SHADOW}`}
