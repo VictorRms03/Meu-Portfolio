@@ -1,15 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Container from "@/components/ui/Container";
+import ProfileCard from "@/components/ui/ProfileCard";
 import SectionHeading from "@/components/ui/SectionHeading";
-
-// three.js é pesado: carrega só no cliente e só quando a seção aparece.
-const Lanyard = dynamic(() => import("@/components/ui/Lanyard"), {
-    ssr: false,
-});
 
 const quickFacts = [
     "22 anos",
@@ -19,7 +14,6 @@ const quickFacts = [
 
 export default function About() {
     const ref = useRef<HTMLDivElement>(null);
-    const slotRef = useRef<HTMLDivElement>(null);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -41,26 +35,7 @@ export default function About() {
     }, []);
 
     return (
-        <section id="sobre" className="relative py-28 md:py-36 scroll-mt-20">
-            {/* Palco do crachá: cobre a seção inteira e fica acima do conteúdo,
-                para ele poder ser arrastado por cima do texto e até as bordas. */}
-            <div className="pointer-events-none absolute inset-0 z-10">
-                {visible && (
-                    <Lanyard
-                        slotRef={slotRef}
-                        frontImage="/images/victorRamos3.webp"
-                        backImage={null}
-                        cardColor="#111111"
-                        strapColor="#111111"
-                        finish="glossy"
-                        metal="silver"
-                        size={0.6}
-                        strapLength={0.45}
-                        breeze={0.35}
-                    />
-                )}
-            </div>
-
+        <section id="sobre" className="py-28 md:py-36 scroll-mt-20">
             <Container className="max-w-11/12 md:max-w-9/12 px-6">
                 <div
                     ref={ref}
@@ -70,17 +45,28 @@ export default function About() {
                             : "translate-y-8 opacity-0"
                     }`}
                 >
-                    {/* Lugar do crachá: define onde o cordão fica preso e o tamanho
-                        do cartão. Começa colado no topo da seção, então o cordão
-                        parece sair da borda da seção anterior. */}
-                    <div
-                        role="img"
-                        aria-label="Foto de Victor Ramos em um crachá interativo"
-                        className="relative -mx-6 h-100 shrink-0 self-stretch -mt-28 md:-mt-36 md:h-120 xl:mx-0 xl:h-160 xl:w-105 xl:self-start"
-                        ref={slotRef}
-                    />
+                    <div className="flex w-full shrink-0 justify-center xl:w-auto">
+                        {/* Quadro na proporção da foto (518×796) e enquadrado pelo
+                            topo, para a cabeça não ser cortada. */}
+                        <ProfileCard
+                            avatarUrl="/images/victorRamos3.webp"
+                            name="Victor Ramos"
+                            title="Desenvolvedor Full-Stack"
+                            showUserInfo={false}
+                            aspectRatio="518 / 796"
+                            photoPosition="center top"
+                            theme="dark"
+                            holo={0.25}
+                            glare={0.35}
+                            enableTilt
+                            tiltStrength={7}
+                            parallax={6}
+                            radius={16}
+                            intro={visible}
+                        />
+                    </div>
 
-                    <div className="xl:w-1/2 xl:self-center">
+                    <div className="xl:w-1/2">
                         <SectionHeading prefix="Sobre" highlight="Mim!" />
 
                         <div className="mt-6 flex flex-wrap justify-center gap-2 xl:justify-start xl:mt-8">
