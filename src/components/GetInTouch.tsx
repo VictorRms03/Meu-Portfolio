@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ReactElement, cloneElement, useEffect, useRef, useState } from "react";
+import { ReactElement, useEffect, useRef, useState } from "react";
 import GetInTouchSocials from "./GetInTouch/GetInTouchSocials";
 import SectionHeading from "@/components/ui/SectionHeading";
 import EnvelopeIcon from "@/components/icons/EnvelopeIcon";
@@ -31,33 +31,28 @@ function ContactLine({
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async () => {
-        await navigator.clipboard.writeText(copyValue);
+        // Sem HTTPS (ex.: pelo IP da rede local) `navigator.clipboard` não existe, e
+        // a escrita também pode ser negada: aí o link continua lá para copiar à mão.
+        try {
+            await navigator.clipboard.writeText(copyValue);
+        } catch {
+            return;
+        }
         setCopied(true);
         onCopied?.();
         setTimeout(() => setCopied(false), 2000);
     };
 
     return (
-        <div className="flex min-w-0 items-center justify-center gap-3 lg:justify-start">
-            <button
-                type="button"
-                onClick={handleCopy}
-                aria-label={`Copiar ${label}`}
-                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-black/10 text-black/70 transition-all duration-300 active:scale-95 hover:border-black hover:bg-black hover:text-white lg:hidden"
-            >
-                {copied ? (
-                    <CheckIcon className="h-5 w-5 text-violet-600" />
-                ) : (
-                    cloneElement(icon, { className: "h-5 w-5" })
-                )}
-            </button>
-
-            <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/15 text-black/60 lg:flex">
+        // Mesmo layout em todas as telas: o email/telefone escrito (toque abre
+        // mailto:/tel:) e o botão de copiar. O ícone redondo só aparece de sm para cima.
+        <div className="flex min-w-0 items-center justify-center gap-2 sm:gap-3">
+            <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/15 text-black/60 sm:flex">
                 {icon}
             </span>
             <a
                 href={href}
-                className="hidden min-w-0 break-words text-sm font-bold transition-colors hover:text-violet-600 sm:text-base lg:inline lg:text-2xl"
+                className="min-w-0 break-words text-sm font-bold transition-colors hover:text-violet-600 sm:text-base lg:text-2xl"
             >
                 {label}
             </a>
@@ -65,7 +60,7 @@ function ContactLine({
                 type="button"
                 onClick={handleCopy}
                 aria-label={`Copiar ${label}`}
-                className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-black/40 transition-colors hover:bg-black/5 hover:text-black lg:flex"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-black/40 transition-colors hover:bg-black/5 hover:text-black sm:h-8 sm:w-8"
             >
                 {copied ? (
                     <CheckIcon className="h-4 w-4 text-violet-600" />
@@ -150,11 +145,12 @@ export default function GetInTouch() {
                         className="animate-[float_4s_ease-in-out_infinite]"
                     />
                 </div>
-                <div className="lg:w-1/2 min-w-0 max-w-11/12 px-6 lg:px-0 lg:max-w-12/12 text-center lg:text-left">
+                {/* px-4 no celular: com px-6 faltavam 3px para "Entre em Contato!" caber numa linha. */}
+                <div className="lg:w-1/2 min-w-0 max-w-11/12 px-4 sm:px-6 lg:px-0 lg:max-w-12/12 text-center">
                     <SectionHeading
                         prefix="Entre em"
                         highlight="Contato!"
-                        className="text-5xl lg:text-6xl mb-3"
+                        className="text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl mb-3"
                     />
                     <p className="font-light">
                         Estou sempre aberto a novas oportunidades e desafios
@@ -162,7 +158,7 @@ export default function GetInTouch() {
                     </p>
                     <GetInTouchSocials />
 
-                    <div className="flex flex-row items-center justify-center gap-6 rounded-2xl border border-black/10 p-6 shadow-sm lg:flex-col lg:gap-4">
+                    <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-black/10 p-4 shadow-sm sm:gap-4 sm:p-6">
                         <ContactLine
                             icon={<EnvelopeIcon className="h-4 w-4" />}
                             href={`mailto:${EMAIL}`}

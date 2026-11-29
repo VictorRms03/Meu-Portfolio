@@ -30,7 +30,7 @@ function SkillCard({
         <div
             style={{ animationDelay: `${delay}s` }}
             onClick={handleClick}
-            className={`w-34 h-34 xl:w-44 xl:h-44 flex flex-col items-center
+            className={`w-26 h-26 sm:w-34 sm:h-34 xl:w-44 xl:h-44 flex flex-col items-center
             justify-center rounded-2xl shadow-lg shadow-black/10 border-2 border-black group hover:bg-black
             hover:text-white transition-all duration-300 hover:-translate-y-2 hover:scale-105
             hover:shadow-xl hover:shadow-black/20 ${
@@ -43,14 +43,14 @@ function SkillCard({
                     : "opacity-0"
             }`}
         >
-            <div className="relative w-14 h-14 lg:w-15 lg:h-15">
+            <div className="relative w-10 h-10 sm:w-14 sm:h-14 lg:w-15 lg:h-15">
                 <Image
                     src={iconPath}
                     alt=""
                     aria-hidden="true"
                     width={60}
                     height={60}
-                    className={`w-14 h-14 lg:w-15 lg:h-15 transition-opacity duration-300 ${
+                    className={`w-10 h-10 sm:w-14 sm:h-14 lg:w-15 lg:h-15 transition-opacity duration-300 ${
                         hoverIconPath
                             ? `group-hover:opacity-0 ${active ? "opacity-0" : ""}`
                             : `group-hover:invert ${active ? "invert" : ""}`
@@ -63,13 +63,15 @@ function SkillCard({
                         aria-hidden="true"
                         width={60}
                         height={60}
-                        className={`absolute inset-0 w-14 h-14 lg:w-15 lg:h-15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
+                        className={`absolute inset-0 w-10 h-10 sm:w-14 sm:h-14 lg:w-15 lg:h-15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
                             active ? "opacity-100" : ""
                         }`}
                     />
                 )}
             </div>
-            <h3 className="text-base mt-6 font-bold"> {name} </h3>
+            {/* 11px no card de 104px (celular), 14px no de 136px e 16px no de 176px (xl):
+                nomes longos como "Documentação" não podem encostar nas bordas. */}
+            <h3 className="mt-3 text-[11px] font-bold sm:mt-6 sm:text-sm xl:text-base"> {name} </h3>
         </div>
     );
 }
@@ -97,8 +99,10 @@ export default function SkillCards() {
     }, []);
 
     return (
-        <div ref={ref} className="flex justify-center items-center mt-16">
-            <div className="flex flex-wrap justify-center gap-5 sm:gap-6 md:gap-10 xl:gap-12 max-w-5xl">
+        <div ref={ref} className="flex justify-center items-center mt-10 sm:mt-16">
+            {/* max-w-6xl: cabem 5 cards por linha no desktop (5 + 4), sem um card sozinho na última.
+                No celular, cards de 104px com gap de 12px formam uma grade 3×3. */}
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-6 md:gap-10 xl:gap-12 max-w-6xl">
                 {skills.map((skill, index) => (
                     <SkillCard
                         key={skill.name}

@@ -19,6 +19,24 @@ body {
   color: var(--foreground);
 }
 
+/* GooeyNav da navbar: até ~1376px o espaço entre logo e currículo é curto para
+   os 6 itens, então eles ficam mais justos para não quebrar em duas linhas. */
+@media (width < 86rem) {
+  .header-nav .gooey-nav {
+    --gn-x: 11px;
+    --gn-gap: 2px;
+    --gn-font: 13px;
+  }
+}
+
+/* Header do mobile (transparente e sem toques): só as bolhas e o painel do
+   Pill Nav voltam a receber toques. */
+.header-pill .pill-nav__logo,
+.header-pill .pill-nav__toggle,
+.header-pill .pill-nav__panel {
+  pointer-events: auto;
+}
+
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -27,6 +45,25 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Entrada com leve quique (linha do tempo de Experiências). */
+@keyframes spring-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01);
+  }
+  80% {
+    transform: translateY(2px) scale(0.998);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 

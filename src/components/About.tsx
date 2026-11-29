@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Container from "@/components/ui/Container";
+import ProfileCard from "@/components/ui/ProfileCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 const quickFacts = [
@@ -35,7 +35,7 @@ export default function About() {
     }, []);
 
     return (
-        <section id="sobre" className="py-28 md:py-36 scroll-mt-20">
+        <section id="sobre" className="py-20 md:py-36 scroll-mt-20">
             <Container className="max-w-11/12 md:max-w-9/12 px-6">
                 <div
                     ref={ref}
@@ -45,53 +45,63 @@ export default function About() {
                             : "translate-y-8 opacity-0"
                     }`}
                 >
-                    <div className="relative shrink-0">
-                        <div className="absolute -right-4 -bottom-4 h-64 w-64 rounded-full bg-black md:h-80 md:w-80" />
-                        <div className="relative h-64 w-64 overflow-hidden rounded-full border-4 border-black shadow-xl md:h-80 md:w-80">
-                            <Image
-                                src="/images/victorRamos2.jpg"
-                                alt="Foto de Victor Ramos"
-                                fill
-                                sizes="(min-width: 768px) 320px, 256px"
-                                className="object-cover transition-all duration-500 hover:scale-105"
-                            />
-                        </div>
+                    <div className="flex w-full shrink-0 justify-center xl:w-auto">
+                        {/* Quadro na proporção da foto (518×796) e enquadrado pelo
+                            topo, para a cabeça não ser cortada. */}
+                        <ProfileCard
+                            avatarUrl="/images/victorRamos3.webp"
+                            name="Victor Ramos"
+                            title="Desenvolvedor Full-Stack"
+                            showUserInfo={false}
+                            aspectRatio="518 / 796"
+                            photoPosition="center top"
+                            theme="dark"
+                            holo={0.25}
+                            glare={0.35}
+                            enableTilt
+                            tiltStrength={7}
+                            parallax={6}
+                            radius={16}
+                            intro={visible}
+                        />
                     </div>
 
-                    <div className="xl:w-1/2">
+                    {/* Tudo alinhado à esquerda, em todas as telas. */}
+                    <div className="w-full text-left xl:w-1/2">
                         <SectionHeading prefix="Sobre" highlight="Mim!" />
 
-                        <div className="mt-6 flex flex-wrap justify-center gap-2 xl:justify-start xl:mt-8">
+                        <div className="mt-5 flex flex-wrap justify-start gap-2 xl:mt-8">
                             {quickFacts.map((fact) => (
                                 <span
                                     key={fact}
-                                    className="rounded-full border border-black/20 px-4 py-1 text-sm text-black/70"
+                                    className="rounded-full border border-black/20 px-3 py-1 text-xs text-black/70 sm:px-4 sm:text-sm"
                                 >
                                     {fact}
                                 </span>
                             ))}
                         </div>
 
-                        <p className="mt-6">
-                            Olá! Tenho 22 anos e programo desde os 14 quando
-                            entrei para o curso técnico em informática, desde
-                            então venho estudo e me apaixonando cada vez mais
-                            pela área da tecnologia. Sou formado como Bacharel
-                            em Ciência da Computação e também sou formado em
-                            Técnico em Informática para Internet, o que me deu
-                            uma base sólida quanto ao desenvolvimento tanto
-                            Back-end quanto Front-end. Gosto de explorar novas
-                            linguagens e ferramentas e tenho facilidade em
-                            aprender coisas novas e estou sempre em busca de
-                            novos desafios.
-                        </p>
-                        <p className="mt-6">
-                            Além da programação, sou uma pessoa comunicativa
-                            que gosta de conversas sobre basicamente qualquer
-                            assunto! Entre meus principais hobbies estão ouvir
-                            música e jogos, o que ajuda a recarregar as
-                            energias e manter a criatividade em dia.
-                        </p>
+                        {/* Dividido em 2 parágrafos (mesmo texto) para ler melhor no celular. */}
+                        <div className="mt-6 space-y-4 text-[15px] leading-relaxed sm:text-base">
+                            <p>
+                                Olá! Meu nome é Victor Ramos, tenho 22 anos e
+                                programo desde os 14 quando entrei para o curso de
+                                Técnico em Informática para Internet, desde então
+                                venho me apaixonando cada vez mais pela área da
+                                tecnologia.
+                            </p>
+                            <p>
+                                Atualmente sou formado também como Bacharel em
+                                Ciência da Computação, o que me deu uma base sólida
+                                para ingressar no mercado de trabalho já
+                                trabalhando com sistemas completos, participando de
+                                todas as fases do desenvolvimento, desde o
+                                levantamento de requisitos e documentação até o
+                                desenvolvimento completo e funcional de sistemas.
+                                Gosto de explorar novos desafios e de ambientes
+                                colaborativos!
+                            </p>
+                        </div>
 
                         <Link
                             href="#contato"

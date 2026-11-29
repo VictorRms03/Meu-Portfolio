@@ -6,8 +6,6 @@ import SocialButton from "@/components/ui/SocialButton";
 import { navLinks } from "@/data/navigation";
 import { contactSocials } from "@/data/socials";
 
-const footerLinks = [{ href: "#hero", label: "Início" }, ...navLinks];
-
 export default function Footer() {
     const year = new Date().getFullYear();
 
@@ -22,15 +20,8 @@ export default function Footer() {
                         <Link
                             href="#hero"
                             scroll={true}
-                            className="group flex items-center gap-3 text-xl font-bold"
+                            className="text-xl font-bold"
                         >
-                            <Image
-                                src="/images/victorRamos1.jpg"
-                                alt="Foto Victor Ramos"
-                                width={44}
-                                height={44}
-                                className="rounded-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
-                            />
                             Victor Ramos
                         </Link>
                         <p className="max-w-xs text-sm text-white/60">
@@ -46,7 +37,7 @@ export default function Footer() {
                         <span className="text-xs font-semibold tracking-widest text-violet-300/80 uppercase">
                             Navegação
                         </span>
-                        {footerLinks.map((navLink) => (
+                        {navLinks.map((navLink) => (
                             <Link
                                 key={navLink.href}
                                 href={navLink.href}

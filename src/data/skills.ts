@@ -16,15 +16,18 @@ export const skills: Skill[] = [
         iconPath: "/icons/skills/reactjs.svg",
         hoverIconPath: "/icons/skills/reactjs-color.svg",
     },
-    {
-        name: "MySQL",
-        iconPath: "/icons/skills/mysql.svg",
-        hoverIconPath: "/icons/skills/mysql-color.svg",
-    },
+    // Levantamento de requisitos e contato direto com o cliente.
+    { name: "Requisitos", iconPath: "/icons/skills/requirements.svg" },
     {
         name: "Git",
         iconPath: "/icons/skills/git.svg",
         hoverIconPath: "/icons/skills/git-color.svg",
+    },
+    { name: "Documentação", iconPath: "/icons/skills/documentation.svg" },
+    {
+        name: "Kotlin",
+        iconPath: "/icons/skills/kotlin.svg",
+        hoverIconPath: "/icons/skills/kotlin-color.svg",
     },
     {
         name: "TailwindCSS",
@@ -32,8 +35,8 @@ export const skills: Skill[] = [
         hoverIconPath: "/icons/skills/tailwindcss-color.svg",
     },
     {
-        name: "Kotlin",
-        iconPath: "/icons/skills/kotlin.svg",
-        hoverIconPath: "/icons/skills/kotlin-color.svg",
+        name: "MySQL",
+        iconPath: "/icons/skills/mysql.svg",
+        hoverIconPath: "/icons/skills/mysql-color.svg",
     },
 ];

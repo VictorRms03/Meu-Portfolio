@@ -18,7 +18,7 @@ export default function Projects() {
                 <SectionHeading
                     prefix="Meus"
                     highlight="Projetos"
-                    className="text-5xl text-center md:text-left"
+                    className="text-4xl text-center md:text-left md:text-5xl"
                     highlightClassName="font-bold"
                 />
             </Container>
