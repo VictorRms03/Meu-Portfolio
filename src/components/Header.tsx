@@ -2,9 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Container from "@/components/ui/Container";
+import GooeyNav from "@/components/ui/GooeyNav";
 import { navLinks } from "@/data/navigation";
+
+// Seção sem item na navbar: quando ela está visível, nenhum item fica ativo.
+const HERO_ID = "hero";
 
 interface NavButtonProps {
     href: string;
@@ -66,11 +70,36 @@ export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState("");
+    // Enquanto o scroll suave de um clique está em andamento, o observer não
+    // atualiza a seção ativa (senão a pílula passaria por todos os itens do meio).
+    const scrollLockRef = useRef(false);
+    const releaseLockRef = useRef<(() => void) | null>(null);
 
     const sectionIds = useMemo(
         () => navLinks.map((navLink) => navLink.href.slice(1)),
         []
     );
+
+    const activeIndex = sectionIds.indexOf(activeSection);
+
+    const handleNavSelect = (index: number) => {
+        setActiveSection(sectionIds[index]);
+
+        releaseLockRef.current?.();
+        scrollLockRef.current = true;
+
+        const supportsScrollEnd = "onscrollend" in window;
+        const release = () => {
+            scrollLockRef.current = false;
+            window.removeEventListener("scrollend", release);
+            window.clearTimeout(timeout);
+            releaseLockRef.current = null;
+        };
+        // Com `scrollend`, o timeout só cobre o caso de não haver scroll nenhum.
+        const timeout = window.setTimeout(release, supportsScrollEnd ? 3000 : 1000);
+        if (supportsScrollEnd) window.addEventListener("scrollend", release);
+        releaseLockRef.current = release;
+    };
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 10);
@@ -82,6 +111,8 @@ export default function Header() {
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
+                if (scrollLockRef.current) return;
+
                 const visible = entries
                     .filter((entry) => entry.isIntersecting)
                     .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -93,7 +124,7 @@ export default function Header() {
             { rootMargin: "-40% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
         );
 
-        sectionIds.forEach((id) => {
+        [HERO_ID, ...sectionIds].forEach((id) => {
             const el = document.getElementById(id);
             if (el) observer.observe(el);
         });
@@ -150,20 +181,18 @@ export default function Header() {
                 </button>
 
                 {/* Botões (desktop) */}
-                <nav
-                    aria-label="Navegação principal"
-                    className="hidden lg:flex gap-6 font-medium"
-                >
-                    {navLinks.map((navLink) => (
-                        <NavButton
-                            key={navLink.href}
-                            href={navLink.href}
-                            label={navLink.label}
-                            onClick={() => setIsOpen(false)}
-                            isActive={activeSection === navLink.href.slice(1)}
-                        />
-                    ))}
-                </nav>
+                <div className="header-nav hidden lg:flex">
+                    <GooeyNav
+                        items={navLinks}
+                        activeIndex={activeIndex}
+                        onChange={handleNavSelect}
+                        theme="light"
+                        color="#000000"
+                        size="md"
+                        frame
+                        ariaLabel="Navegação principal"
+                    />
+                </div>
 
                 {/* Botão currículo (desktop) */}
                 <div className="hidden lg:flex">

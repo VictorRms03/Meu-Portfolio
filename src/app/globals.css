@@ -19,6 +19,14 @@ body {
   color: var(--foreground);
 }
 
+/* GooeyNav da navbar: entre lg e xl o espaço entre logo e currículo é curto,
+   então os itens ficam um pouco mais justos para não quebrar em duas linhas. */
+@media (width < 80rem) {
+  .header-nav .gooey-nav {
+    --gn-x: 12px;
+  }
+}
+
 @keyframes fade-in-up {
   from {
     opacity: 0;
