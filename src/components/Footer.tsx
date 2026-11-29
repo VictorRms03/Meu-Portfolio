@@ -20,15 +20,8 @@ export default function Footer() {
                         <Link
                             href="#hero"
                             scroll={true}
-                            className="group flex items-center gap-3 text-xl font-bold"
+                            className="text-xl font-bold"
                         >
-                            <Image
-                                src="/images/victorRamos1.jpg"
-                                alt="Foto Victor Ramos"
-                                width={44}
-                                height={44}
-                                className="rounded-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
-                            />
                             Victor Ramos
                         </Link>
                         <p className="max-w-xs text-sm text-white/60">

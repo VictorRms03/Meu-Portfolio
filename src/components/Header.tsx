@@ -136,18 +136,9 @@ export default function Header() {
             }`}
         >
             <Container className="max-w-11/12 xl:max-w-9/12 flex items-center justify-between">
-                {/* Logo Victor Ramos */}
+                {/* Nome (sem símbolo) */}
                 <Link href="#hero" scroll={true}>
-                    <div className="group flex items-center gap-3 text-xl font-bold text-black">
-                        <Image
-                            src="/images/victorRamos1.jpg"
-                            alt="Foto Victor Ramos"
-                            width={40}
-                            height={40}
-                            preload
-                            fetchPriority="high"
-                            className="rounded-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
-                        />
+                    <div className="text-xl font-bold text-black">
                         Victor Ramos
                     </div>
                 </Link>
