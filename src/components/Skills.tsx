@@ -8,7 +8,7 @@ export default function Skills() {
             <Container className="max-w-11/12 md:max-w-9/12 flex flex-col items-center text-center gap-3">
                 <SectionHeading prefix="Hard" highlight="Skills" />
                 <p className="text-black/60 max-w-md">
-                    Tecnologias que uso no dia a dia
+                    Tecnologias e práticas que uso no dia a dia
                 </p>
             </Container>
             <SkillCards />

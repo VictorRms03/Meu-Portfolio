@@ -69,7 +69,9 @@ function SkillCard({
                     />
                 )}
             </div>
-            <h3 className="text-base mt-6 font-bold"> {name} </h3>
+            {/* 14px enquanto o card tem 136px (até xl): nomes longos como
+                "Documentação" ficavam encostando nas bordas. */}
+            <h3 className="text-sm xl:text-base mt-6 font-bold"> {name} </h3>
         </div>
     );
 }
@@ -98,7 +100,8 @@ export default function SkillCards() {
 
     return (
         <div ref={ref} className="flex justify-center items-center mt-16">
-            <div className="flex flex-wrap justify-center gap-5 sm:gap-6 md:gap-10 xl:gap-12 max-w-5xl">
+            {/* max-w-6xl: cabem 5 cards por linha no desktop (5 + 4), sem um card sozinho na última. */}
+            <div className="flex flex-wrap justify-center gap-5 sm:gap-6 md:gap-10 xl:gap-12 max-w-6xl">
                 {skills.map((skill, index) => (
                     <SkillCard
                         key={skill.name}
