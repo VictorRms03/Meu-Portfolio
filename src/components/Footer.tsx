@@ -6,8 +6,6 @@ import SocialButton from "@/components/ui/SocialButton";
 import { navLinks } from "@/data/navigation";
 import { contactSocials } from "@/data/socials";
 
-const footerLinks = [{ href: "#hero", label: "Início" }, ...navLinks];
-
 export default function Footer() {
     const year = new Date().getFullYear();
 
@@ -46,7 +44,7 @@ export default function Footer() {
                         <span className="text-xs font-semibold tracking-widest text-violet-300/80 uppercase">
                             Navegação
                         </span>
-                        {footerLinks.map((navLink) => (
+                        {navLinks.map((navLink) => (
                             <Link
                                 key={navLink.href}
                                 href={navLink.href}
