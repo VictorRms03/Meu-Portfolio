@@ -24,7 +24,7 @@ export const degrees: TimelineEntry[] = [
 
 export const academicExtensions: TimelineEntry[] = [
     {
-        title: "Iniciação Ciêntifica - Desenvolvimento de Aplicativo para auxílio no projeto e no uso de medidores de vazão de fluidos",
+        title: "Iniciação Científica - Desenvolvimento de Aplicativo para auxílio no projeto e no uso de medidores de vazão de fluidos",
         date: "Fev 2025 - Dez 2025",
         description:
             "Desenvolvimento de aplicativo Android, Estudo de Medidores de Vazão por dispositivos de pressão diferencial, Modelagem e Projeto do aplicativo, Projeto e Aplicação de Testes, Documentação Ágil.",
@@ -39,7 +39,7 @@ export const academicExtensions: TimelineEntry[] = [
         title: "Diretor de Eventos - Associação Acadêmica Atlética Arthur Chiodi",
         date: "Jan 2023 - Dez 2023",
         description:
-            "Organizador de Eventos, Busca de Locais, Resolução de problemas e Gerênciador de Logistica.",
+            "Organizador de Eventos, Busca de Locais, Resolução de problemas e Gerenciador de Logística.",
     },
     {
         title: "Bolsa de Ensino - Estudo e Desenvolvimento para Portal de Ensino Web",
